@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   GOOGLE FONTS + ROOT THEME
+   ========================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.22);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --primary-gradient: linear-gradient(135deg, #2563eb, #6366f1);
+  --neon-glow: rgba(99, 102, 241, 0.35);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background:
+    radial-gradient(circle at top left, #c7d2fe, transparent 40%),
+    radial-gradient(circle at bottom right, #e0e7ff, transparent 40%),
+    linear-gradient(120deg, #eef2ff, #f8fafc);
+  color: #111827;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* =========================
+   GLASS BASE
+   ========================= */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 30px 60px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================
+   FLIGHT CARD – PREMIUM
+   ========================= */
+.flight-card {
+  @apply glass rounded-2xl p-6 mb-6 flex justify-between items-center;
+  position: relative;
+  transition: all 0.6s cubic-bezier(.22,1,.36,1);
+  animation: floatIn 0.8s ease both;
+}
+
+/* soft gradient border glow */
+.flight-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(120deg, transparent, rgba(99,102,241,.4), transparent);
+  opacity: 0;
+  transition: opacity .6s ease;
+  pointer-events: none;
+}
+
+.flight-card:hover::before {
+  opacity: 1;
+}
+
+.flight-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow:
+    0 40px 80px rgba(99, 102, 241, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* =========================
+   FILTERS – GLASS PANEL
+   ========================= */
+.filters {
+  @apply glass rounded-2xl p-5 mb-6 flex gap-4 items-end;
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.filters:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 25px 50px rgba(99, 102, 241, 0.25);
+}
+
+.filters input {
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 14px;
+  padding: 10px 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: all .3s ease;
+}
+
+.filters input:focus {
+  border-color: #6366f1;
+  box-shadow:
+    0 0 0 4px rgba(99, 102, 241, 0.35),
+    inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================
+   BUTTON – LUXURY CTA
+   ========================= */
+button {
+  background: var(--primary-gradient);
+  color: white;
+  padding: 12px 30px;
+  border-radius: 9999px;
+  font-weight: 500;
+  letter-spacing: .3px;
+  transition: all .4s cubic-bezier(.22,1,.36,1);
+  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+}
+
+button:hover {
+  transform: translateY(-2px) scale(1.1);
+  box-shadow:
+    0 25px 50px rgba(99, 102, 241, 0.55),
+    0 0 30px var(--neon-glow);
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+/* =========================
+   PRICE GRAPH – GLASS
+   ========================= */
+.price-graph {
+  @apply glass rounded-2xl p-6 mb-6;
+}
+
+/* =========================
+   LOADER
+   ========================= */
+.loader {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #4f46e5;
+  animation: pulse 1.6s infinite ease-in-out;
+}
+
+/* =========================
+   ANIMATIONS
+   ========================= */
+@keyframes pulse {
+  0% { opacity: .4 }
+  50% { opacity: 1 }
+  100% { opacity: .4 }
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================
+   RESPONSIVE GRID
+   ========================= */
+@media (max-width: 768px) {
+  .flight-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .filters {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .filters input {
+    width: 100%;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .flight-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+}
+
+@media (min-width: 1025px) {
+  .flight-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+}
