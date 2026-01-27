@@ -104,12 +104,12 @@ All filters update:
 ---
 
 ## 📂 Project Structure
-``- src/
-  ├── api/ # API integrations
-  ├── components/ # Reusable UI components
-  ├── hooks/ # Custom React hooks
-  ├── utils/ # Filtering and helper logic
-  ├── pages/ # Application views
-  ├── styles/ # Global styles
-  └── main.tsx``
 
+- ``src/
+├── api/ # API integrations
+├── components/ # Reusable UI components
+├── hooks/ # Custom React hooks
+├── utils/ # Filtering and helper logic
+├── pages/ # Application views
+├── styles/ # Global styles
+└── main.tsx``
