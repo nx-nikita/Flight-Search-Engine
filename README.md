@@ -1,12 +1,11 @@
 # Install dependencies :-
 - ``npm install``
 
-# Run the project :-
-- ``npm run dev``
-
 # ### Clone the repository :-
 - ``git clone https://github.com/nx-nikita/Flight-Search-Engine.git``
-  
+
+# Run the project :-
+- ``npm run dev``
 
 # ✈️ Flight Search Engine
 
