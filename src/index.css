@@ -1,11 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* =========================
-   GOOGLE FONTS + ROOT THEME
-   ========================= */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 :root {
   --glass-bg: rgba(255, 255, 255, 0.22);
@@ -38,9 +35,6 @@ body {
     0 30px 60px rgba(0, 0, 0, 0.12);
 }
 
-/* =========================
-   FLIGHT CARD – PREMIUM
-   ========================= */
 .flight-card {
   @apply glass rounded-2xl p-6 mb-6 flex justify-between items-center;
   position: relative;
@@ -48,7 +42,7 @@ body {
   animation: floatIn 0.8s ease both;
 }
 
-/* soft gradient border glow */
+
 .flight-card::before {
   content: "";
   position: absolute;
@@ -71,9 +65,7 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
-/* =========================
-   FILTERS – GLASS PANEL
-   ========================= */
+
 .filters {
   @apply glass rounded-2xl p-5 mb-6 flex gap-4 items-end;
   transition: transform .4s ease, box-shadow .4s ease;
@@ -99,9 +91,7 @@ body {
     inset 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
-/* =========================
-   BUTTON – LUXURY CTA
-   ========================= */
+
 button {
   background: var(--primary-gradient);
   color: white;
@@ -124,16 +114,11 @@ button:active {
   transform: scale(.96);
 }
 
-/* =========================
-   PRICE GRAPH – GLASS
-   ========================= */
 .price-graph {
   @apply glass rounded-2xl p-6 mb-6;
 }
 
-/* =========================
-   LOADER
-   ========================= */
+
 .loader {
   font-size: 1.2rem;
   font-weight: 500;
@@ -141,9 +126,7 @@ button:active {
   animation: pulse 1.6s infinite ease-in-out;
 }
 
-/* =========================
-   ANIMATIONS
-   ========================= */
+
 @keyframes pulse {
   0% { opacity: .4 }
   50% { opacity: 1 }
