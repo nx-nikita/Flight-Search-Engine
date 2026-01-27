@@ -1,73 +1,115 @@
-# React + TypeScript + Vite
+# Install dependencies :-
+- ``npm install``
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Run the project :-
+- ``npm run dev``
 
-Currently, two official plugins are available:
+# ### Clone the repository :-
+- ``git clone https://github.com/nx-nikita/Flight-Search-Engine.git``
+  
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+# ✈️ Flight Search Engine
 
-## React Compiler
+- A modern, responsive **Flight Search Engine** built with a focus on **usability, performance, and real-time interactivity**.  
+- Inspired by the utility of Google Flights, but designed with **original UI/UX decisions** and clean frontend architecture rather than visual cloning.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- This project demonstrates strong frontend engineering skills, thoughtful product decisions, and the ability to deliver a complete feature set within a **strict time constraint**.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🧠 Project Objective
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+The objective of this project was to build a **fully responsive flight search experience** that allows users to:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- Search flights by **origin, destination, and dates**
+- View results in a **clear and intuitive layout**
+- Analyze **price trends visually**
+- Apply **multiple filters simultaneously**
+- Experience seamless performance on **mobile and desktop**
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The project was completed within **4 days (≤16 working hours)**.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## ✨ Core Features
+
+### 🔍 Flight Search & Results
+- Search inputs for:
+  - Origin
+  - Destination
+  - Departure date
+  - Return date
+- Clean, readable flight results list
+- Clear visibility of airline, price, duration, and stops
+
+---
+
+### 📈 Live Price Graph
+- Interactive **price trend graph**
+- Built using **Recharts**
+- Updates **in real time** as filters change
+- Helps users visually compare price variations instantly
+
+---
+
+### 🎛️ Complex Filtering (Real-Time)
+Supports **simultaneous filters**, including:
+- Number of stops
+- Price range
+- Airline selection
+
+All filters update:
+- The flight results list
+- The price graph  
+**Instantly**, without page reloads
+
+---
+
+### 📱 Responsive Design
+- Fully responsive layout for:
+  - Mobile
+  - Tablet
+  - Desktop
+- Smooth UX across all screen sizes
+- Touch-friendly interactions for mobile users
+
+---
+
+## 🛠️ Tech Stack
+### Frontend
+- React + TypeScript
+- Vite
+- Tailwind CSS
+- Recharts
+
+### API
+- **Amadeus Self-Service API (Test Environment)**  
+  Chosen for its robust and realistic flight data.
+
+> The application is designed so the API layer can be easily replaced with alternatives like Sky-Scrapper if required.
+
+---
+
+## 🧩 Architecture Highlights
+
+- Modular and scalable component structure
+- Clear separation of concerns:
+  - API layer
+  - UI components
+  - Hooks and utilities
+- Reusable filtering logic
+- Clean and maintainable codebase
+
+---
+
+## 📂 Project Structure
+``- src/
+  ├── api/ # API integrations
+  ├── components/ # Reusable UI components
+  ├── hooks/ # Custom React hooks
+  ├── utils/ # Filtering and helper logic
+  ├── pages/ # Application views
+  ├── styles/ # Global styles
+  └── main.tsx``
+
